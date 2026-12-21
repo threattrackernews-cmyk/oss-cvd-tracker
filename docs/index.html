@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSS 30-Day CVD Tracker — ThreatTracker Labs</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1526;
+      --panel-2: #131c31;
+      --border: #1f2d4d;
+      --text: #e6eefc;
+      --muted: #8ea1c2;
+      --cyan: #00d4ff;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #101c36 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 28px 18px 64px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 660px; margin-top: 6px; font-size: 14.5px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--panel-2);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #00b8d9, #0284c7);
+      border-color: transparent;
+      color: #03111c;
+    }
+    .banner {
+      background: linear-gradient(90deg, rgba(239,68,68,0.14), rgba(0,212,255,0.10));
+      border: 1px solid rgba(239,68,68,0.4);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .banner strong { color: #fca5a5; }
+    .clock-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(7,11,20,0.8);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat-val { font-size: 28px; font-weight: 800; margin-top: 4px; font-family: ui-monospace, monospace; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    input, select {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    input { flex: 1; min-width: 220px; }
+    .list { display: grid; gap: 12px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card.critical-clock { border-left: 4px solid var(--red); }
+    .card.warning-clock { border-left: 4px solid var(--amber); }
+    .card.active-clock { border-left: 4px solid var(--cyan); }
+    .card.patched { border-left: 4px solid var(--green); opacity: 0.85; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .proj-title { font-size: 17px; font-weight: 700; }
+    .proj-title a { color: var(--text); text-decoration: none; }
+    .proj-title a:hover { color: var(--cyan); }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .sev-critical { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.45); }
+    .sev-high { background: rgba(245,158,11,0.18); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+    .sev-medium { background: rgba(0,212,255,0.14); color: #67e8f9; border-color: rgba(0,212,255,0.35); }
+    .sev-low { background: rgba(142,161,194,0.14); color: #cbd5e1; }
+    .st-sos_needed { background: rgba(239,68,68,0.22); color: #fecaca; }
+    .st-triage_claimed { background: rgba(168,85,247,0.22); color: #e9d5ff; }
+    .st-mitigation_live { background: rgba(0,212,255,0.18); color: #a5f3fc; }
+    .st-patched { background: rgba(16,185,129,0.22); color: #a7f3d0; }
+    .demo-tag { background: rgba(245,158,11,0.14); color: #fde68a; border-color: rgba(245,158,11,0.35); }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-family: ui-monospace, monospace;
+    }
+    .summary { font-size: 14px; color: #cbd5e1; margin-bottom: 12px; }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .help-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--cyan);
+      font-size: 11.5px;
+    }
+    .rule-note {
+      margin-top: 28px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">ThreatTracker Labs // Open-Source Defense Network</div>
+        <h1>OSS 30-Day CVD Tracker</h1>
+        <p class="sub">
+          Zero-telemetry countdown board &amp; Maintainer SOS hub helping volunteer open-source teams survive
+          accelerated 30-day AI-era vulnerability disclosure deadlines with community patch review and stopgap mitigations.
+        </p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../issues/new?template=maintainer_sos.yml">Submit Maintainer SOS</a>
+        <a class="btn" href="../issues/new?template=volunteer_mitigation.yml">Claim Triage / Drop Mitigation</a>
+      </div>
+    </header>
+
+    <div class="banner">
+      <div>
+        <strong>Accelerated 30-Day CVD Clock (Effective Jan 1, 2027):</strong>
+        30d High/Critical &middot; 45d Medium/Low &middot; 15d Escalation &middot; 7d Active Exploitation
+      </div>
+      <div class="clock-pill" id="policy-countdown">Loading clock...</div>
+    </div>
+
+    <div class="stats" id="stats-grid">
+      <div class="stat-card"><div class="stat-label">Tracked Cases</div><div class="stat-val" id="s-total">—</div></div>
+      <div class="stat-card"><div class="stat-label">SOS Needed</div><div class="stat-val" style="color:var(--red)" id="s-sos">—</div></div>
+      <div class="stat-card"><div class="stat-label">Triage Claimed</div><div class="stat-val" style="color:var(--purple)" id="s-claimed">—</div></div>
+      <div class="stat-card"><div class="stat-label">Mitigation Live</div><div class="stat-val" style="color:var(--cyan)" id="s-mit">—</div></div>
+      <div class="stat-card"><div class="stat-label">Patched</div><div class="stat-val" style="color:var(--green)" id="s-patched">—</div></div>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="q" placeholder="Filter by project, ecosystem, ID, or help tag..." />
+      <select id="f-status">
+        <option value="">All Statuses</option>
+        <option value="sos_needed">SOS Needed</option>
+        <option value="triage_claimed">Triage Claimed</option>
+        <option value="mitigation_live">Mitigation Live</option>
+        <option value="patched">Patched</option>
+      </select>
+      <select id="f-sev">
+        <option value="">All Severities</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+
+    <div class="list" id="board-list">
+      <div class="card">Loading board data...</div>
+    </div>
+
+    <div class="rule-note">
+      <strong>Responsible Disclosure Guardrail:</strong> This board tracks <em>coordination metadata only</em>
+      (deadlines, maintainer help requests, and approved defensive stopgaps). Never post unpatched PoCs, exploit payloads,
+      or embargoed vulnerability details in public issues or pull requests.
+    </div>
+
+    <footer>
+      MIT Licensed &middot; Zero Telemetry &middot; Built by <a href="https://threattrackerlabs.com">ThreatTracker Labs</a>
+      &middot; Companion Perimeter Tool: <code>ThreatTracker CrawlFence</code>
+    </footer>
+  </div>
+
+  <script>
+    let BOARD = null;
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function render() {
+      if (!BOARD) return;
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const st = document.getElementById("f-status").value;
+      const sev = document.getElementById("f-sev").value;
+
+      const filtered = BOARD.entries.filter(e => {
+        if (st && e.status !== st) return false;
+        if (sev && e.severity !== sev) return false;
+        if (q) {
+          const hay = [e.id, e.project, e.ecosystem, e.summary, ...(e.help_needed || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById("board-list");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="card">No matching CVD entries.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(e => {
+        const cls = e.urgency.replace("_", "-");
+        const daysLabel = e.days_remaining >= 0
+          ? `${e.days_remaining}d left`
+          : `EXPIRED (${Math.abs(e.days_remaining)}d ago)`;
+        const chips = (e.help_needed || []).map(h => `<span class="chip">${esc(h)}</span>`).join("");
+        const mitLink = e.mitigation_path
+          ? `<a class="btn" style="padding:5px 10px;font-size:12px" href="../blob/main/${esc(e.mitigation_path)}">View Stopgap Rule</a>`
+          : "";
+        return `
+          <article class="card ${cls}">
+            <div class="card-top">
+              <div class="proj-title">
+                <a href="${esc(e.repo_url)}" target="_blank" rel="noopener">${esc(e.project)}</a>
+                <span style="color:var(--muted);font-size:13px;font-weight:500"> &middot; ${esc(e.id)}</span>
+              </div>
+              <div class="badges">
+                ${e.is_example ? '<span class="badge demo-tag">DEMO</span>' : ''}
+                <span class="badge sev-${esc(e.severity)}">${esc(e.severity)}</span>
+                <span class="badge st-${esc(e.status)}">${esc(e.status.replace("_", " "))}</span>
+              </div>
+            </div>
+            <div class="meta-row">
+              <span>Ecosystem: ${esc(e.ecosystem || "OSS")}</span>
+              <span>Window: ${e.window_days}d</span>
+              <span>Deadline: ${esc(e.disclosure_deadline)} (${daysLabel})</span>
+              <span>Escalation: ${esc(e.escalation_date)}</span>
+            </div>
+            <p class="summary">${esc(e.summary)}</p>
+            <div class="card-foot">
+              <div class="help-chips">${chips || '<span style="color:var(--muted)">No active SOS tags</span>'}</div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <span>Contact: ${esc(e.maintainer_contact || "Private Advisory")}</span>
+                ${mitLink}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./data/computed.json", { cache: "no-store" });
+        BOARD = await res.json();
+        document.getElementById("s-total").textContent = BOARD.counts.total;
+        document.getElementById("s-sos").textContent = BOARD.counts.sos_needed;
+        document.getElementById("s-claimed").textContent = BOARD.counts.triage_claimed;
+        document.getElementById("s-mit").textContent = BOARD.counts.mitigation_live;
+        document.getElementById("s-patched").textContent = BOARD.counts.patched;
+
+        const d = BOARD.days_until_policy;
+        document.getElementById("policy-countdown").textContent = d > 0
+          ? `T-${d} DAYS TO JAN 1, 2027`
+          : `30-DAY POLICY ACTIVE (${BOARD.reference_date})`;
+
+        render();
+      } catch (err) {
+        document.getElementById("board-list").innerHTML =
+          `<div class="card">Could not load <code>docs/data/computed.json</code>. Run <code>python3 scripts/validate_and_build.py</code> first.</div>`;
+      }
+    }
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("f-status").addEventListener("change", render);
+    document.getElementById("f-sev").addEventListener("change", render);
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "policy_effective_date": "2027-01-01",
+  "entries": [
+    {
+      "id": "DEMO-2027-001",
+      "is_example": true,
+      "project": "example-http-router (DEMO ENTRY)",
+      "repo_url": "https://github.com/example/example-http-router",
+      "ecosystem": "Go / Web Infrastructure",
+      "severity": "critical",
+      "actively_exploited": false,
+      "reporter_program": "30-Day AI CVD Policy (Demo)",
+      "reported_date": "2026-12-10",
+      "status": "sos_needed",
+      "help_needed": [
+        "patch-review",
+        "stopgap-waf-rule"
+      ],
+      "maintainer_contact": "GitHub Security Advisory (private coordination)",
+      "summary": "DEMO RECORD: Maintainer requested independent review of canonical path normalization patch and a temporary Nginx/Cloudflare stopgap rule prior to release.",
+      "mitigation_path": "mitigations/templates/nginx_waf_stopgap_template.conf"
+    },
+    {
+      "id": "DEMO-2027-002",
+      "is_example": true,
+      "project": "example-webhook-relay (DEMO ENTRY)",
+      "repo_url": "https://github.com/example/example-webhook-relay",
+      "ecosystem": "Node.js / DevOps",
+      "severity": "high",
+      "actively_exploited": false,
+      "reporter_program": "30-Day AI CVD Policy (Demo)",
+      "reported_date": "2026-12-01",
+      "status": "mitigation_live",
+      "help_needed": [
+        "regression-tests"
+      ],
+      "maintainer_contact": "security@example.invalid",
+      "summary": "DEMO RECORD: Temporary egress filtering & Sigma detection rule published while maintainer finalizes IPv6/redirect-safe DNS pinning fix.",
+      "mitigation_path": "mitigations/templates/sigma_stopgap_template.yml"
+    },
+    {
+      "id": "DEMO-2027-003",
+      "is_example": true,
+      "project": "example-config-parser (DEMO ENTRY)",
+      "repo_url": "https://github.com/example/example-config-parser",
+      "ecosystem": "Python / CLI",
+      "severity": "medium",
+      "actively_exploited": false,
+      "reporter_program": "45-Day AI CVD Policy (Demo)",
+      "reported_date": "2026-12-15",
+      "status": "triage_claimed",
+      "help_needed": [
+        "reproduction-harness"
+      ],
+      "maintainer_contact": "GitHub Security Advisory",
+      "summary": "DEMO RECORD: Volunteer defender claimed triage to verify whether reported parser edge case is reachable under default configurations.",
+      "mitigation_path": null
+    }
+  ]
+}

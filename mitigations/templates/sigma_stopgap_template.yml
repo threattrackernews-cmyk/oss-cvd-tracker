@@ -1,0 +1,19 @@
+title: Stopgap Sigma Detection Template (30-Day CVD Compensating Control)
+id: 00000000-0000-4000-8000-000000000001
+status: experimental
+description: Template for temporary community detection rules while an upstream OSS patch is under review.
+author: ThreatTracker Labs OSS Defense Network
+date: 2026/12/20
+references:
+  - https://github.com/threattrackernews-cmyk/oss-cvd-tracker
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+      - '../'
+      - '%2e%2e'
+  condition: selection
+falsepositives:
+  - Legitimate proxies or applications that double-encode path parameters (tune before blocking)
+level: high

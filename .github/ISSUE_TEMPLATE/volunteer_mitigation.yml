@@ -1,0 +1,31 @@
+name: "Volunteer Triage / Stopgap Mitigation"
+description: Claim an open Maintainer SOS or submit a safe, OSI-licensed stopgap detection/WAF rule.
+title: "[DEFENSE] <case-id> — <action>"
+labels: ["volunteer-defense"]
+body:
+  - type: input
+    id: case_id
+    attributes:
+      label: Tracker Case ID
+      placeholder: "e.g. CVD-2027-001"
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution_type
+    attributes:
+      label: Contribution Type
+      options:
+        - Claiming private triage / patch review
+        - Submitting stopgap Sigma detection rule
+        - Submitting stopgap YARA rule
+        - Submitting stopgap WAF / reverse-proxy rule
+        - Marking case as Patched (link to upstream release)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / PR Link / Upstream Release Notes
+      description: Confirm no embargoed exploit details are included.
+    validations:
+      required: true

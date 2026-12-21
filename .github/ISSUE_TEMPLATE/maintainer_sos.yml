@@ -1,0 +1,68 @@
+name: "Maintainer SOS (30-Day CVD Help Request)"
+description: Request volunteer triage, patch review, or a stopgap Sigma/WAF rule without exposing unpatched exploit details.
+title: "[SOS] <project-name> — <severity> (<window>d clock)"
+labels: ["maintainer-sos"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### STOP — Responsible Disclosure Rule
+        **NEVER paste unpatched exploit payloads, private PoCs, or embargoed technical details here.**
+        Only share high-level coordination metadata so vetted volunteers can connect via your private security channel (e.g., GitHub Security Advisory).
+  - type: input
+    id: project
+    attributes:
+      label: Open-Source Project Name
+      placeholder: "e.g. my-http-router"
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: Repository URL
+      placeholder: "https://github.com/org/repo"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity Tier
+      options:
+        - critical (30-day clock)
+        - high (30-day clock)
+        - medium (45-day clock)
+        - low (45-day clock)
+        - actively-exploited (7-day clock)
+    validations:
+      required: true
+  - type: input
+    id: reported_date
+    attributes:
+      label: Date Vulnerability Report Received (YYYY-MM-DD)
+      placeholder: "2027-01-03"
+    validations:
+      required: true
+  - type: checkboxes
+    id: help_needed
+    attributes:
+      label: What Kind of Volunteer Help Do You Need?
+      options:
+        - label: Independent reproduction / triage validation
+        - label: Security patch review / edge-case check
+        - label: Regression test writing
+        - label: Stopgap Sigma / YARA / WAF mitigation rule (for authorized release)
+  - type: input
+    id: contact
+    attributes:
+      label: Private Coordination Channel
+      description: How should vetted volunteers reach you privately?
+      placeholder: "GitHub Security Advisory / security@project.org / PGP key link"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Safe Public Summary (No PoCs / No Sensitive Details)
+      placeholder: "High-level component & what volunteer skills would help most (e.g., Go HTTP parser, Rust memory safety, Nginx WAF)."
+    validations:
+      required: true

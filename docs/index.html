@@ -221,8 +221,8 @@
         </p>
       </div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="../issues/new?template=maintainer_sos.yml">Submit Maintainer SOS</a>
-        <a class="btn" href="../issues/new?template=volunteer_mitigation.yml">Claim Triage / Drop Mitigation</a>
+        <a class="btn btn-primary" href="https://github.com/threattrackernews-cmyk/oss-cvd-tracker/issues/new?template=maintainer_sos.yml">Submit Maintainer SOS</a>
+        <a class="btn" href="https://github.com/threattrackernews-cmyk/oss-cvd-tracker/issues/new?template=volunteer_mitigation.yml">Claim Triage / Drop Mitigation</a>
       </div>
     </header>
 
@@ -314,7 +314,7 @@
           : `EXPIRED (${Math.abs(e.days_remaining)}d ago)`;
         const chips = (e.help_needed || []).map(h => `<span class="chip">${esc(h)}</span>`).join("");
         const mitLink = e.mitigation_path
-          ? `<a class="btn" style="padding:5px 10px;font-size:12px" href="../blob/main/${esc(e.mitigation_path)}">View Stopgap Rule</a>`
+          ? `<a class="btn" style="padding:5px 10px;font-size:12px" href="https://github.com/threattrackernews-cmyk/oss-cvd-tracker/blob/main/${esc(e.mitigation_path)}">View Stopgap Rule</a>`
           : "";
         return `
           <article class="card ${cls}">

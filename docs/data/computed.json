@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-21T07:18:13.785067+00:00",
-  "reference_date": "2026-12-21",
+  "generated_at_utc": "2026-12-22T06:55:24.701897+00:00",
+  "reference_date": "2026-12-22",
   "policy_effective_date": "2027-01-01",
-  "days_until_policy": 11,
+  "days_until_policy": 10,
   "counts": {
     "total": 3,
     "sos_needed": 1,
@@ -32,7 +32,7 @@
       "window_days": 30,
       "escalation_date": "2026-12-16",
       "disclosure_deadline": "2026-12-31",
-      "days_remaining": 10,
+      "days_remaining": 9,
       "urgency": "warning_clock"
     },
     {
@@ -56,7 +56,7 @@
       "window_days": 30,
       "escalation_date": "2026-12-25",
       "disclosure_deadline": "2027-01-09",
-      "days_remaining": 19,
+      "days_remaining": 18,
       "urgency": "active_clock"
     },
     {
@@ -79,7 +79,7 @@
       "window_days": 45,
       "escalation_date": "2026-12-30",
       "disclosure_deadline": "2027-01-29",
-      "days_remaining": 39,
+      "days_remaining": 38,
       "urgency": "active_clock"
     }
   ]
